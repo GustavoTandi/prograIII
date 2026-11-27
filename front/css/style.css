@@ -1,0 +1,18 @@
+:root {
+    --azul: #141B34;
+    --cian: #22D3EE;
+}
+
+/* Generales*/
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 0 !important;
+}
+
+.logo-header {
+    width: 70px;
+    border-radius: 50%;
+}
