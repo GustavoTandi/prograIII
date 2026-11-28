@@ -22,6 +22,8 @@ app.set("views", join(__dirname, "src/views")); // Le indicamos donde se encuent
 // Middleware para servir archivos estaticos
 app.use(express.static(join(__dirname, "src/public"))); // Ahora decimos que los archivos estaticos estan en public
 
+app.use("/front/img", express.static(join(__dirname, "../front/img")));
+
 app.use(cors()); // Middleware CORS basico para permitir todas las solicitudes
 
 app.use(express.json()); // Cuando enviamos informacion en el cuerpo del body de la request (POST y PUT) este middleware parseara el JSON recibido y lo recibiremos en el endpoint ya como un objeto

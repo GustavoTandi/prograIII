@@ -11,15 +11,15 @@
 
                 <div class="card-producto">
                 
-                    <img class="card-img" src=" <%= producto.image %> " alt="<%= producto.name %>">
-                
-                    <h4><%= producto.name %></h4>
+                    <img class="card-img" src="<%= producto.imagen %>" alt="<%= producto.nombre %>">                
+                    
+                    <h4><%= producto.nombre %></h4>
                 
                     <p>Id: <%= producto.id %></p>
                 
-                    <p>$ <%= producto.price %></p>
+                    <p>$ <%= producto.precio %></p>
                 
-                    <p>Estado: <%= producto.active %> </p>
+                    <p>Estado: <%= producto.activo ? "Activo" : "Inactivo" %></p>
 
                 </div>
 

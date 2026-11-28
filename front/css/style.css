@@ -127,8 +127,8 @@ button:active, input[type="submit"]:active {
 /* Bienvenida */
 
 .bienvenida {
-    max-width: 420px;
-    margin: 40px auto;
+    max-width: 380px;
+    margin: 30px auto;
     text-align: center;
 }
 
@@ -136,6 +136,22 @@ button:active, input[type="submit"]:active {
     width: 180px;
     border-radius: 50%;
     box-shadow: 0 0 25px var(--violeta);
+}
+
+.bienvenida form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.bienvenida input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.bienvenida input[type="submit"] {
+    width: 100%;
 }
 
 /* Carrito y ticket */
