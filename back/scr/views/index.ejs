@@ -1,0 +1,31 @@
+<%- include("partials/head.ejs") %>
+<%- include("partials/header.ejs") %>
+
+
+    <main>
+        <section id="contenedor-productos">
+
+            <!-- Esto es JavaScript embebido (incrustado)
+            Dentro de la etiqueta HTML hacemos un forEach -->
+            <% listaProductos.forEach(producto => { %>
+
+                <div class="card-producto">
+                
+                    <img class="card-img" src=" <%= producto.image %> " alt="<%= producto.name %>">
+                
+                    <h4><%= producto.name %></h4>
+                
+                    <p>Id: <%= producto.id %></p>
+                
+                    <p>$ <%= producto.price %></p>
+                
+                    <p>Estado: <%= producto.active %> </p>
+
+                </div>
+
+            <% }) %>
+            
+        </section>
+    </main>
+
+<%- include("partials/footer.ejs") %>
