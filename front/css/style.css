@@ -1,15 +1,32 @@
 :root {
+    --fondo: #0B1020;
     --azul: #141B34;
+    --azul-claro: #1E2A4A;
     --cian: #22D3EE;
     --violeta: #8B5CF6;
+    --verde: #4ADE80;
+    --naranja: #F97316;
+    --texto: #E8ECF8;
+
+    --background-body: var(--fondo);
+    --background: var(--azul);
+    --background-alt: var(--azul-claro);
+    --text-main: var(--texto);
+    --links: var(--cian);
+    --focus: var(--violeta);
+    --border: var(--azul-claro);
+    --button-base: var(--azul-claro);
+    --button-hover: var(--violeta);
 }
 
-/* Generales*/
+/* Generales */
 
 header {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
     padding-bottom: 0 !important;
 }
 
@@ -21,25 +38,63 @@ ul {
 .logo-header {
     width: 70px;
     border-radius: 50%;
+    box-shadow: 0 0 12px var(--violeta);
 }
 
-#contenedor-productos {
+nav ul {
+    display: flex;
+    gap: 18px;
+}
+
+nav a {
+    color: var(--texto);
+    text-decoration: none;
+    transition: color 0.2s, text-shadow 0.2s;
+}
+
+nav a:hover {
+    color: var(--cian);
+}
+
+/* Botones */
+
+button, input[type="submit"] {
+    border: 1px solid var(--violeta);
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.1s;
+}
+
+button:active, input[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+.btn-principal {
+    background: var(--violeta);
+    color: #FFFFFF;
+}
+
+/* Listados (productos, carrito) */
+
+#grilla {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 20px;
 }
 
 .card-producto {
-    width: 180px;
-    border: 2px solid var(--azul);
-    height: 180;
+    width: 200px;
+    min-height: 180px;
+    border: 2px solid var(--azul-claro);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
-    border-radius: 5px;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 8px;
     background-color: var(--azul);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
 .card-producto h4, .card-producto p {
@@ -47,12 +102,19 @@ ul {
 }
 
 .card-producto h4 {
-    font-size: 14px
+    font-size: 14px;
+    text-align: center;
 }
 
 .card-img, .img-listados {
     width: 80px;
     height: 80px;
+    object-fit: contain;
+}
+
+.precio {
+    color: var(--naranja);
+    font-weight: bold;
 }
 
 .listados-container {
@@ -60,4 +122,109 @@ ul {
     align-items: center;
     justify-content: space-between;
     width: 100%;
+}
+
+/* Bienvenida */
+
+.bienvenida {
+    max-width: 420px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.bienvenida img {
+    width: 180px;
+    border-radius: 50%;
+    box-shadow: 0 0 25px var(--violeta);
+}
+
+/* Carrito y ticket */
+
+.fila-carrito {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px;
+    border-bottom: 1px solid var(--azul-claro);
+}
+
+.total {
+    text-align: right;
+    font-size: 20px;
+    color: var(--naranja);
+}
+
+.ticket {
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 20px;
+    border: 2px dashed var(--cian);
+    border-radius: 8px;
+    background: var(--azul);
+}
+
+.mensaje {
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.mensaje.error {
+    border: 1px solid var(--naranja);
+    color: var(--naranja);
+}
+
+.mensaje.exito {
+    border: 1px solid var(--verde);
+    color: var(--verde);
+}
+
+/* Pestañas y selector de cantidad */
+
+.pestanas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.pestanas button.activo {
+    background: var(--violeta);
+    color: #FFFFFF;
+}
+
+.selector-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Botones del ticket */
+
+.acciones-ticket {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+/* Tema claro */
+
+body.claro {
+    --background-body: #F4F6FB;
+    --background: #FFFFFF;
+    --background-alt: #E3E8F4;
+    --text-main: #141B34;
+    --links: #6D28D9;
+    --border: #C9D1E6;
+    --button-base: #E3E8F4;
+}
+
+body.claro .card-producto,
+body.claro .ticket {
+    background-color: #FFFFFF;
+    border-color: #C9D1E6;
+}
+
+body.claro nav a {
+    color: #141B34;
 }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito</title>
+
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kognise/water.css@latest/dist/dark.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <img class="logo-header" src="img/logo.jpg" alt="logo">
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="productos.html">Seguir comprando</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <button onclick="cambiarTema()">Tema</button>
+    </header>
+
+    <main>
+        <h2>Tu carrito</h2>
+
+        <p id="mensaje"></p>
+
+        <section id="lista"></section>
+
+        <section id="resumen">
+            <p>Cliente: <strong id="resumen-cliente"></strong></p>
+            <p class="total">Total: <strong id="resumen-total"></strong></p>
+
+            <button class="btn-principal" onclick="confirmarCompra()">Finalizar compra</button>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/carrito.js"></script>
+</body>
+</html>

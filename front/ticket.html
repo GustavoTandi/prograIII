@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket</title>
+
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kognise/water.css@latest/dist/dark.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <img class="logo-header" src="img/logo.jpg" alt="logo">
+
+        <button onclick="cambiarTema()">Tema</button>
+    </header>
+
+    <main>
+        <p class="mensaje exito">Compra realizada con exito</p>
+
+        <section class="ticket">
+            <h2>Gaming Zone</h2>
+
+            <p>Ticket N°: <strong id="ticket-numero"></strong></p>
+            <p>Fecha: <strong id="ticket-fecha"></strong></p>
+            <p>Cliente: <strong id="ticket-cliente"></strong></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cant.</th>
+                        <th>Precio</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="ticket-items"></tbody>
+            </table>
+
+            <p class="total">Total: <strong id="ticket-total"></strong></p>
+
+            <p>Gracias por tu compra. Retira tus productos en el mostrador con este ticket.</p>
+        </section>
+
+        <div class="acciones-ticket">
+            <button onclick="descargarPdf()">Descargar PDF</button>
+            <button class="btn-principal" onclick="salir()">Salir</button>
+        </div>
+    </main>
+
+    <!-- jsPDF: genera el PDF del ticket en el navegador -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/ticket.js"></script>
+</body>
+</html>

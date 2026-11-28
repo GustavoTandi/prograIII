@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kognise/water.css@latest/dist/dark.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <img class="logo-header" src="img/logo.jpg" alt="logo">
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="carrito.html">Carrito (<span id="contador">0</span>)</a>
+                </li>
+            </ul>
+        </nav>
+
+        <button onclick="cambiarTema()">Tema</button>
+    </header>
+
+    <main>
+        <h2 id="saludo"></h2>
+
+        <div class="pestanas">
+            <button id="tab-consola" class="activo" onclick="cambiarCategoria('consola')">Consolas</button>
+            <button id="tab-videojuego" onclick="cambiarCategoria('videojuego')">Videojuegos</button>
+        </div>
+
+        <p id="mensaje"></p>
+
+        <section id="grilla"></section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/productos.js"></script>
+</body>
+</html>

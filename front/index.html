@@ -1,88 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Principal</title>
+    <title>Bienvenida</title>
 
     <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kognise/water.css@latest/dist/dark.css">
-
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <header>
-        <div class="container">
-            <img class="logo-header" src="img/logo.jpg" alt="logo">
-        </div>
-
-        <nav>
-            <ul>
-                <li class="li-header">
-                    <a href="index.html">Principal</a>
-                </li>
-                <li class="li-header">
-                    <a href="get.html">Obtener</a>
-                </li>
-                <li class="li-header">
-                    <a href="post.html">Crear</a>
-                </li>
-                <li class="li-header">
-                    <a href="put.html">Modificar</a>
-                </li>
-                <li class="li-header">
-                    <a href="delete.html">Eliminar</a>
-                </li>
-            </ul>
-        </nav>
+        <button onclick="cambiarTema()">Tema</button>
     </header>
 
-    <main>
-        <section id="contenedor-productos"></section>
-    </main>
-
-    <script>
-        const urlBase = "http://localhost:3000";
-        const contenedorProductos = document.getElementById("contenedor-productos");
-    
-        async function obtenerProductos() {
-            try {
-                const response = await fetch(`${urlBase}/api/productos`);
-                console.log(response); // Mostramos la respuesta cruda del servidor
-
-                // Parseamos el JSON de los productos del body de la HTTP Response que nos trae el server
-                const data = await response.json();
-
-                const productos = data.payload;
-                console.table(productos);
-
-                renderizarProductos(productos);
-
-            } catch (error) {
-                console.error("Error al obtener los productos:", error);
-            }
-        }
+    <main class="bienvenida">
+        <img src="img/logo.jpg" alt="Logo Gaming Zone">
         
 
-        function renderizarProductos(array) {
-            let htmlProducto ="";
+        <h1>Bienvenido/a</h1>
+        <p>Escribí tu nombre</p>
 
-            array.forEach(producto => {
-                htmlProducto += `
-                    <div class="card-producto">
-                        <img class="card-img" src=>"${producto.image}" alt="${prod.name}">
-                        <h4>${producto.name}</h4>
-                        <p>Id: ${producto.id}</p>
-                        <p>$ ${producto.price}</p>
-                    </div>
-                `
-            });
+        <form id="formBienvenida">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" minlength="2" required>
 
-            contenedorProductos.innerHTML = htmlProductos;
-        }
+            <p id="mensaje"></p>
 
-        obtenerProductos();
-    </script>
+            <input type="submit" value="Continuar" class="btn-principal">
+        </form>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/bienvenida.js"></script>
 </body>
 </html>
