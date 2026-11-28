@@ -3,46 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Productos</title>
+    <title>Catálogo · Gaming Zone</title>
 
-    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kognise/water.css@latest/dist/dark.css">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <script src="js/common.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header>
-        <img class="logo-header" src="img/logo.jpg" alt="logo">
+    <header class="encabezado">
+        <div class="encabezado__interior">
+            <div class="marca">
+                <img src="img/icon-192.png" alt="" width="42" height="42">
+                <div>
+                    <span class="marca__nombre">Gaming Zone</span>
+                    <span class="marca__lema">Consolas y videojuegos</span>
+                </div>
+            </div>
 
-        <nav>
-            <ul>
-                <li>
-                    <a href="carrito.html">Carrito (<span id="contador">0</span>)</a>
-                </li>
-                <li>
-                    <a href="http://localhost:3000/login">Administración</a>
-                </li>
-            </ul>
-        </nav>
-
-        <button onclick="cambiarTema()">Tema</button>
+            <nav class="nav" aria-label="Navegación principal">
+                <a class="nav__enlace nav__enlace--activo" href="productos.html" aria-current="page">Catálogo</a>
+                <a class="nav__enlace" href="carrito.html">Carrito <span class="nav__contador" id="contador">0</span></a>
+                <a class="nav__enlace nav__enlace--secundario" href="http://localhost:3000/login">Administración</a>
+                <button type="button" class="nav__enlace nav__tema" onclick="cambiarTema()">Tema</button>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <h2 id="saludo"></h2>
-
-        <div class="pestanas">
-            <button id="tab-consola" class="activo" onclick="cambiarCategoria('consola')">Consolas</button>
-            <button id="tab-videojuego" onclick="cambiarCategoria('videojuego')">Videojuegos</button>
+    <main class="contenido">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Catálogo</h1>
+                <p id="saludo"></p>
+            </div>
         </div>
 
-        <p id="mensaje"></p>
+        <div class="pestanias" role="group" aria-label="Tipos de producto">
+            <button type="button" class="pestania pestania--activa" id="tab-consola"
+                aria-pressed="true" onclick="cambiarCategoria('consola')">Consolas</button>
+            <button type="button" class="pestania" id="tab-videojuego"
+                aria-pressed="false" onclick="cambiarCategoria('videojuego')">Videojuegos</button>
+        </div>
 
-        <section id="grilla"></section>
+        <p id="mensaje" role="status"></p>
+        <section class="productos" id="grilla" aria-label="Productos disponibles"></section>
+
+        <div class="barra-carrito" id="barra-carrito" hidden>
+            <span id="barra-resumen" aria-live="polite"></span>
+            <a class="btn btn--primario" href="carrito.html">Ver carrito</a>
+        </div>
     </main>
 
+    <footer class="pie">
+        <div class="pie__interior">
+            <span><strong>Gaming Zone</strong> · Consolas y videojuegos</span>
+            <span>Alumnos: <strong>Gustavo Tandi y Daniel Martinez</strong> · Programación III · UTN Avellaneda</span>
+        </div>
+    </footer>
+
     <script src="js/config.js"></script>
-    <script src="js/common.js"></script>
     <script src="js/productos.js"></script>
 </body>
 </html>

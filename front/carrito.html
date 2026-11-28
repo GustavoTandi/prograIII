@@ -3,48 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carrito</title>
+    <title>Carrito · Gaming Zone</title>
 
-    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kognise/water.css@latest/dist/dark.css">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <script src="js/common.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header>
-        <img class="logo-header" src="img/logo.jpg" alt="logo">
+    <header class="encabezado">
+        <div class="encabezado__interior">
+            <div class="marca">
+                <img src="img/icon-192.png" alt="" width="42" height="42">
+                <div>
+                    <span class="marca__nombre">Gaming Zone</span>
+                    <span class="marca__lema">Consolas y videojuegos</span>
+                </div>
+            </div>
 
-        <nav>
-            <ul>
-                <li>
-                    <a href="productos.html">Seguir comprando</a>
-                </li>
-                <li>
-                    <a href="http://localhost:3000/login">Administración</a>
-                </li>
-            </ul>
-        </nav>
-        
-        <button onclick="cambiarTema()">Tema</button>
+            <nav class="nav" aria-label="Navegación principal">
+                <a class="nav__enlace" href="productos.html">Catálogo</a>
+                <a class="nav__enlace nav__enlace--activo" href="carrito.html" aria-current="page">
+                    Carrito <span class="nav__contador" id="contador">0</span>
+                </a>
+                <a class="nav__enlace nav__enlace--secundario" href="http://localhost:3000/login">Administración</a>
+                <button type="button" class="nav__enlace nav__tema" onclick="cambiarTema()">Tema</button>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <h2>Tu carrito</h2>
+    <main class="contenido">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Tu carrito</h1>
+                <p>Revisá los productos antes de finalizar la compra.</p>
+            </div>
+            <a class="btn btn--secundario" href="productos.html">Seguir comprando</a>
+        </div>
 
-        <p id="mensaje"></p>
+        <p class="aviso aviso--error" id="mensaje" role="alert" hidden></p>
 
-        <section id="lista"></section>
+        <section class="tarjeta vacio" id="carrito-vacio" hidden>
+            <h2>El carrito está vacío</h2>
+            <p>Todavía no agregaste ningún producto.</p>
+            <a class="btn btn--primario" href="productos.html">Ver productos</a>
+        </section>
 
-        <section id="resumen">
-            <p>Cliente: <strong id="resumen-cliente"></strong></p>
-            <p class="total">Total: <strong id="resumen-total"></strong></p>
-
-            <button class="btn-principal" onclick="confirmarCompra()">Finalizar compra</button>
+        <section class="carrito" id="carrito" hidden>
+            <ul class="carrito__lista" id="lista" aria-label="Productos en el carrito"></ul>
+            <aside class="tarjeta resumen-compra" aria-labelledby="resumen-titulo">
+                <h2 id="resumen-titulo">Resumen</h2>
+                <div class="resumen-compra__fila"><span>Cliente</span><strong id="resumen-cliente"></strong></div>
+                <div class="resumen-compra__fila"><span>Unidades</span><strong id="resumen-unidades"></strong></div>
+                <div class="resumen-compra__total"><span>Total</span><strong id="resumen-total"></strong></div>
+                <button type="button" class="btn btn--primario btn--grande btn--bloque" onclick="confirmarCompra()">
+                    Finalizar compra
+                </button>
+            </aside>
         </section>
     </main>
 
+    <footer class="pie">
+        <div class="pie__interior">
+            <span><strong>Gaming Zone</strong> · Consolas y videojuegos</span>
+            <span>Alumnos: <strong>Gustavo Tandi y Daniel Martinez</strong> · Programación III · UTN Avellaneda</span>
+        </div>
+    </footer>
+
     <script src="js/config.js"></script>
-    <script src="js/common.js"></script>
     <script src="js/carrito.js"></script>
 </body>
 </html>

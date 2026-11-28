@@ -7,8 +7,7 @@ formBienvenida.addEventListener("submit", (event) => {
     const nombre = event.target.nombre.value.trim();
 
     if (nombre.length < 2) {
-        mensaje.textContent = "Ingresa un nombre de al menos 2 letras";
-        mensaje.className = "mensaje error";
+        mensaje.textContent = "Ingresá un nombre de al menos 2 letras.";
         return;
     }
 

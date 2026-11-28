@@ -1,7 +1,9 @@
 verificarNombre();
 
 const lista = document.getElementById("lista");
-const resumen = document.getElementById("resumen");
+const contenidoCarrito = document.getElementById("carrito");
+const carritoVacio = document.getElementById("carrito-vacio");
+const contador = document.getElementById("contador");
 const mensaje = document.getElementById("mensaje");
 
 const nombreCliente = sessionStorage.getItem("nombreCliente");
@@ -10,43 +12,42 @@ document.getElementById("resumen-cliente").textContent = nombreCliente;
 
 function mostrarCarrito() {
     const carrito = obtenerCarrito();
+    const unidades = contarUnidades(carrito);
+    const vacio = carrito.length === 0;
 
-    if (carrito.length === 0) {
-        lista.innerHTML = `
-            <p>Tu carrito esta vacio.</p>
-            <a href="productos.html">Ver productos</a>
-        `;
-        resumen.style.display = "none";
-        return;
-    }
+    carritoVacio.hidden = !vacio;
+    contenidoCarrito.hidden = vacio;
+    contador.textContent = unidades;
 
     let html = "";
 
     carrito.forEach((item) => {
         html += `
-            <div class="fila-carrito">
-                <img class="card-img" src="${item.imagen}" alt="${item.nombre}">
+            <li class="carrito__item">
+                <img src="${item.imagen}" alt="">
 
                 <div>
-                    <h4>${item.nombre}</h4>
-                    <p>${formatearPrecio(item.precio)} c/u</p>
+                    <h3>${item.nombre}</h3>
+                    <small>${formatearPrecio(item.precio)} c/u</small>
                 </div>
 
-                <div class="selector-cantidad">
-                    <button onclick="cambiarCantidad(${item.id}, -1)">-</button>
-                    <span>${item.cantidad}</span>
-                    <button onclick="cambiarCantidad(${item.id}, 1)">+</button>
+                <div class="carrito__lado">
+                    <strong class="carrito__subtotal">${formatearPrecio(item.precio * item.cantidad)}</strong>
+                    <div class="controles">
+                        <div class="cantidad" role="group" aria-label="Cantidad">
+                            <button type="button" onclick="cambiarCantidad(${item.id}, -1)" aria-label="Restar una unidad">−</button>
+                            <span>${item.cantidad}</span>
+                            <button type="button" onclick="cambiarCantidad(${item.id}, 1)" aria-label="Sumar una unidad">+</button>
+                        </div>
+                        <button type="button" class="btn btn--peligro btn--chico" onclick="eliminarDelCarrito(${item.id})">Eliminar</button>
+                    </div>
                 </div>
-
-                <strong class="precio">${formatearPrecio(item.precio * item.cantidad)}</strong>
-
-                <button onclick="eliminarDelCarrito(${item.id})">Eliminar</button>
-            </div>
+            </li>
         `;
     });
 
     lista.innerHTML = html;
-    resumen.style.display = "block";
+    document.getElementById("resumen-unidades").textContent = unidades;
     document.getElementById("resumen-total").textContent = formatearPrecio(calcularTotal(carrito));
 }
 
@@ -85,6 +86,8 @@ async function confirmarCompra() {
         return;
     }
 
+    mensaje.hidden = true;
+
     // Mandamos solo el id y la cantidad de cada producto
     const products = [];
 
@@ -106,7 +109,7 @@ async function confirmarCompra() {
 
         if (!response.ok) {
             mensaje.textContent = data.message;
-            mensaje.className = "mensaje error";
+            mensaje.hidden = false;
             return;
         }
 
@@ -125,8 +128,8 @@ async function confirmarCompra() {
 
     } catch (error) {
         console.error("Error registrando la venta: ", error);
-        mensaje.textContent = "No se pudo registrar la venta. Verifica que el servidor este encendido.";
-        mensaje.className = "mensaje error";
+        mensaje.textContent = "No se pudo registrar la venta. Verificá que el servidor esté encendido.";
+        mensaje.hidden = false;
     }
 }
 mostrarCarrito();

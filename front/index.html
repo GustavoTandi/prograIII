@@ -3,38 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bienvenida</title>
+    <title>Bienvenida · Gaming Zone</title>
 
-    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kognise/water.css@latest/dist/dark.css">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <script src="js/common.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header>
-        <a href="http://localhost:3000/login">Administración</a>
-        <button onclick="cambiarTema()">Tema</button>
+    <header class="encabezado">
+        <div class="encabezado__interior">
+            <div class="marca">
+                <img src="img/icon-192.png" alt="" width="42" height="42">
+                <div>
+                    <span class="marca__nombre">Gaming Zone</span>
+                    <span class="marca__lema">Consolas y videojuegos</span>
+                </div>
+            </div>
+
+            <nav class="nav" aria-label="Navegación principal">
+                <a class="nav__enlace nav__enlace--secundario" href="http://localhost:3000/login">Administración</a>
+                <button type="button" class="nav__enlace nav__tema" onclick="cambiarTema()">Tema</button>
+            </nav>
+        </div>
     </header>
 
-    <main class="bienvenida">
-        <img src="img/logo.jpg" alt="Logo Gaming Zone">
-        
+    <main class="contenido">
+        <section class="bienvenida" aria-labelledby="titulo-bienvenida">
+            <div>
+                <h1 id="titulo-bienvenida">Consolas y videojuegos</h1>
+                <p class="bienvenida__intro">Ingresá tu nombre para empezar a comprar.</p>
 
-        <h1>Bienvenido/a</h1>
-        <p>Escribí tu nombre</p>
+                <form id="formBienvenida">
+                    <div class="campo">
+                        <label for="nombre">Tu nombre</label>
+                        <input type="text" id="nombre" name="nombre" minlength="2" autocomplete="given-name"
+                            placeholder="Por ejemplo: Juan" aria-describedby="mensaje" required>
+                        <span class="campo__error" id="mensaje" aria-live="polite"></span>
+                    </div>
+                    <button type="submit" class="btn btn--primario btn--grande btn--bloque">Continuar</button>
+                </form>
+            </div>
 
-        <form id="formBienvenida">
-            <label for="nombre">Nombre</label>
-            <input type="text" id="nombre" name="nombre" minlength="2" required>
-
-            <p id="mensaje"></p>
-
-            <input type="submit" value="Continuar" class="btn-principal">
-        </form>
+            <img class="bienvenida__logo" src="img/logo.jpg" alt="Logo de Gaming Zone" width="480" height="462">
+        </section>
     </main>
 
-    <script src="js/config.js"></script>
-    <script src="js/common.js"></script>
+    <footer class="pie">
+        <div class="pie__interior">
+            <span><strong>Gaming Zone</strong> · Consolas y videojuegos</span>
+            <span>Alumnos: <strong>Gustavo Tandi y Daniel Martinez</strong> · Programación III · UTN Avellaneda</span>
+        </div>
+    </footer>
+
     <script src="js/bienvenida.js"></script>
 </body>
 </html>
