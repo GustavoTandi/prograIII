@@ -3,8 +3,6 @@ const contenedorProductos = document.getElementById("contenedor-productos");
 const contenedorForm = document.getElementById("contenedor-form");
 const getProductForm = document.getElementById("getProductForm");
 
-
-
 // Optimizacion: Validacion previa de los datos en el cliente
 function validarFormulario(data) {
     const errores = [];
@@ -55,7 +53,7 @@ getProductForm.addEventListener("submit", async (event) => {
     console.log(idProd); // Vemos por consola el valor de id extraido del <form> para parsarselo a la url en el fetch
 
     if (!idProd) {
-        return mostrarError("Ingresa un id valido");
+        return mostrarMensaje("error", "Ingresa un id valido");
     }
 
 
@@ -87,10 +85,10 @@ function renderizarProducto(producto) {
     let htmlProducto = `
                 <ul class="listados-container">
                     <li class="li-listados">
-                        <img src="${producto.image}" alt="${producto.name}" class="img-listados">
+                        <img src="${producto.imagen}" alt="${producto.nombre}" class="img-listados">
                     </li>
                     <li class="li-listados">
-                        Id: ${producto.id} / Nombre: ${producto.name} / <strong>Precio: $${producto.price}</strong>
+                        Id: ${producto.id} / Nombre: ${producto.nombre} / <strong>Precio: $${producto.precio}</strong>
                         </li>
                         <li class="li-listados">
                             <button id="btn-modificar">Modificar</button>
@@ -127,18 +125,18 @@ function renderizarFormularioPut(producto) {
                 
                 <label for="categoryProd">Categoria</label>
                 <select name="category" id="categoryProd" required>
-                    <option value="food">Comida</option>
-                    <option value="drink">Bebida</option>
+                    <option value="consola">Consola</option>
+                    <option value="videojuego">Videojuego</option>
                 </select>
                     
                 <label for="imageProd">Imagen</label>
-                <input type="text" name="image" id="imageProd" value="${producto.image}" required>
+                <input type="text" name="image" id="imageProd" value="${producto.imagen}" required>
 
                 <label for="nameProd">Nombre</label>
-                <input type="text" name="name" id="nameProd" value="${producto.name}" required>
+                <input type="text" name="name" id="nameProd" value="${producto.nombre}" required>
 
                 <label for="priceProd">Precio</label>
-                <input type="number" name="price" id="priceProd" min="1" value="${producto.price}" required>
+                <input type="number" name="price" id="priceProd" min="1" value="${producto.precio}" required>
 
                 <label for="activeProd">Estado</label>
                 <select name="active" id="activeProd" required>

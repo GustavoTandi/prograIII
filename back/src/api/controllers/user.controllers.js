@@ -1,9 +1,6 @@
-/*============================
-    Controladores usuario
-============================*/
-
+/* Controladores usuario */
 import { insertNewUser } from "../models/user.models.js"
-
+import bcrypt from "bcryptjs";
 
 export const createNewUser = async (req, res) => {
 
@@ -11,8 +8,9 @@ export const createNewUser = async (req, res) => {
 
         const { name, email, password } = req.body;
 
-        const [result] = await insertNewUser(name, email, password);
-        //const [result] = await UserModels.insertNewUser(name, email, password);
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        const [result] = await insertNewUser(name, email, passwordHash);
 
         console.log(result);
 
