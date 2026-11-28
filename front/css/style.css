@@ -1,6 +1,7 @@
 :root {
     --azul: #141B34;
     --cian: #22D3EE;
+    --violeta: #8B5CF6;
 }
 
 /* Generales*/
@@ -12,7 +13,51 @@ header {
     padding-bottom: 0 !important;
 }
 
+ul {
+    padding-left: 0;
+    list-style-type: none;
+}
+
 .logo-header {
     width: 70px;
     border-radius: 50%;
+}
+
+#contenedor-productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.card-producto {
+    width: 180px;
+    border: 2px solid var(--azul);
+    height: 180;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    background-color: var(--azul);
+}
+
+.card-producto h4, .card-producto p {
+    margin: 0;
+}
+
+.card-producto h4 {
+    font-size: 14px
+}
+
+.card-img, .img-listados {
+    width: 80px;
+    height: 80px;
+}
+
+.listados-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
 }

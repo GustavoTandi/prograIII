@@ -1,9 +1,7 @@
-/*===========================
-    Rutas de autenticacion
-===========================*/
-
+/* Rutas de autenticacion */
 import { Router } from "express";
 import connection from "../database/db.js";
+import bcrypt from "bcryptjs";
 const router = Router();
 
 // Vista del login
@@ -14,17 +12,13 @@ router.get("/login", (req, res) => {
     });
 });
 
-
-// Endpoint para loguear a un admin (atendera las peticiones POST a /login)
+// Endpoint para loguear a un admin 
 router.post("/login", async (req, res) => {
     try {
 
-        // Extraemos los datos que vienen en el cuerpo de la peticion POST
         const { email, password } = req.body;
 
-        // Chequeamos que vengan todos los daots
         if (!email || !password) {
-            // Renderizo la vista del login.ejs pasandole un string con la clave error
             return res.render("login", {
                 title: "Login usuario",
                 about: "Login de usuario admin",
@@ -32,31 +26,36 @@ router.post("/login", async (req, res) => {
             });
         }
 
-        const sql = "SELECT * FROM users where email = ? AND password = ?";
-        const [rows] = await connection.query(sql, [email, password]);
+        const sql = "SELECT * FROM usuarios WHERE mail = ?";
+        const [rows] = await connection.query(sql, [email]);
 
-        // Chequeamos que exista ese usuario
         if (rows.length === 0) {
             return res.render("login", {
                 title: "Login usuario",
                 about: "Login de usuario admin",
                 error: "Credenciales incorrectas"
-            })
+            });
         }
 
-        // Guardamos el usuario
         const user = rows[0];
 
-        // Guardamos la sesion
-        req.session.user = {
-            id: user.id,
-            name: user.name,
-            email: user.email
+        const coincide = await bcrypt.compare(password, user.contrasena);
+
+        if (!coincide) {
+            return res.render("login", {
+                title: "Login usuario",
+                about: "Login de usuario admin",
+                error: "Credenciales incorrectas"
+            });
         }
 
-        // Creada la sesion, redirigimos a la vista del dashboard
-        res.redirect("/dashboard/principal");
+        req.session.user = {
+            id: user.id,
+            name: user.nombre,
+            email: user.mail
+        };
 
+        res.redirect("/dashboard/principal");
 
     } catch (error) {
         console.log("Error en el login: ", error);
@@ -66,11 +65,10 @@ router.post("/login", async (req, res) => {
     }
 });
 
-
 // Endpoint para destruir session
 router.post("/logout", (req, res) => {
 
-    // 1. Destruye la sesion
+    // Destruye la sesion
     req.session.destroy((err) => {
 
         // Si saltara algun error 
@@ -82,13 +80,10 @@ router.post("/logout", (req, res) => {
             });
         }
 
-        // 2. Al terminar de destruir la sesion (exitosamente), redirigimos la login
+        // Al terminar, redirigimos la login
         res.redirect("/login");
 
     })
 })
 
-
-
-// Exportamos las rutas
 export default router;

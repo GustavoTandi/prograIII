@@ -62,6 +62,8 @@
             } catch (error) {
                 console.error("Error al obtener los productos:", error);
             }
+        }
+        
 
         function renderizarProductos(array) {
             let htmlProducto ="";
@@ -80,8 +82,7 @@
             contenedorProductos.innerHTML = htmlProductos;
         }
 
-        }
+        obtenerProductos();
     </script>
-
 </body>
 </html>
