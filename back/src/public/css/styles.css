@@ -1,110 +1,134 @@
-:root {
-    --fondo: #0B1020;
-    --azul: #141B34;
-    --azul-claro: #1E2A4A;
-    --cian: #22D3EE;
-    --violeta: #8B5CF6;
-    --naranja: #F97316;
-    --texto: #E8ECF8;
+/* Ajustes del panel sobre los componentes de la tienda */
 
-    /* Pisa las variables de simple.css */
-    --bg: var(--fondo);
-    --accent-bg: var(--azul);
-    --text: var(--texto);
-    --text-light: #93A0BD;
-    --accent: var(--violeta);
-    --accent-hover: var(--cian);
-    --border: var(--azul-claro);
-}
-
-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    padding: 20px 0;
-}
-
-.logo-header {
-    width: 70px;
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--violeta);
-}
-
-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    list-style: none;
-    padding: 0;
+.encabezado-panel form {
     margin: 0;
 }
 
-main {
-    max-width: 700px;
+.panel-nav {
+    max-width: 1160px;
     margin: 0 auto;
+    padding: 0 16px 10px;
 }
 
-form {
+.panel-formulario {
+    max-width: 640px;
+}
+
+.campo input:is([type="number"], [type="email"], [type="password"]),
+.campo select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-chico);
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit;
+}
+
+.panel-busqueda {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.panel-busqueda .campo {
+    flex: 1 1 13rem;
+    margin-bottom: 0;
+}
+
+.panel-busqueda .btn {
+    min-height: 46px;
+}
+
+.panel-resultados:not(:empty),
+.panel-edicion {
+    margin-top: 18px;
+}
+
+.panel-edicion h2 {
+    margin-bottom: 16px;
+}
+
+.producto__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
-    max-width: 400px;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    font-weight: 650;
 }
 
-.mensaje {
-    padding: 10px;
-    border-radius: 6px;
+.estado {
+    padding: 2px 10px;
+    border-radius: 999px;
 }
 
-.mensaje.error {
-    border: 1px solid var(--naranja);
-    color: var(--naranja);
+.estado--activo {
+    background: var(--exito-suave);
+    color: var(--exito);
 }
 
-.mensaje.exito {
-    border: 1px solid #4ADE80;
-    color: #4ADE80;
+.estado--inactivo {
+    background: var(--superficie-2);
+    color: var(--texto-suave);
 }
 
 .listados-container {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
+    margin: 0;
+    list-style: none;
 }
 
 .img-listados {
-    width: 80px;
-    height: 80px;
     object-fit: contain;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-chico);
+    background: #fff;
 }
 
-#contenedor-productos {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+.resultado-producto__datos {
+    flex: 1 1 12rem;
+    min-width: 0;
 }
 
-.card-producto {
-    width: 200px;
-    border: 2px solid var(--azul-claro);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    padding: 12px;
-    border-radius: 8px;
-    background-color: var(--azul);
+.resultado-producto__datos .producto__meta {
+    justify-content: flex-start;
+    margin-bottom: 6px;
 }
 
-.card-producto h4, .card-producto p {
-    margin: 0;
+.listados-container .producto__precio {
+    margin: 4px 0 0;
 }
 
-.card-img {
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
+.panel-resultados .mensaje {
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border-radius: var(--radio-chico);
+    font-weight: 550;
+}
+
+.panel-resultados .mensaje.error {
+    background: var(--peligro-suave);
+    color: var(--peligro);
+}
+
+.panel-resultados .mensaje.exito {
+    background: var(--exito-suave);
+    color: var(--exito);
+}
+
+.acceso-panel {
+    max-width: 960px;
+}
+
+@media (max-width: 640px) {
+    .panel-busqueda .btn {
+        flex: 1;
+    }
 }

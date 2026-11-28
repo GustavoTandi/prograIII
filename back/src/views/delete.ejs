@@ -1,19 +1,23 @@
 <%- include("partials/head.ejs") %>
-<%- include("partials/header.ejs") %>
+<%- include("partials/header.ejs", { pagina: "eliminar" }) %>
 
-
-    <main>
-        <h3>Consultar producto por id</h3>
-        
-        <!-- Formulario obtener producto por id -->
-        <form id="getProductForm">
-            <label for="idProd">Id producto</label>
-            <input type="number" name="id" id="idProd" min="1" required>
-
-            <input type="submit" value="Consultar">
-        </form>
-
-        <section id="contenedor-productos"></section>
+    <main class="contenido">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Eliminar producto</h1>
+                <p>Buscá el producto por su ID antes de eliminarlo del inventario.</p>
+            </div>
+        </div>
+        <div class="panel-formulario">
+            <form class="tarjeta panel-busqueda" id="getProductForm">
+                <div class="campo">
+                    <label for="idProd">ID del producto</label>
+                    <input type="number" name="id" id="idProd" min="1" required>
+                </div>
+                <button type="submit" class="btn btn--primario">Consultar</button>
+            </form>
+            <div class="panel-resultados" id="contenedor-productos" aria-live="polite"></div>
+        </div>
     </main>
 
     <script src="/js/delete.js"></script>
