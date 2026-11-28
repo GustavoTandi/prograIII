@@ -3,15 +3,12 @@ import express from "express";
 import environments from "./src/api/config/environments.js"; // Traigo el puerto del .env
 import cors from "cors";
 import { loggerUrl } from "./src/api/middlewares/middlewares.js";
-import { authRoutes, productRoutes, userRoutes, viewRoutes } from "./src/api/routes/index.js";
+import { authRoutes, productRoutes, salesRoutes, userRoutes, viewRoutes } from "./src/api/routes/index.js";
 import { __dirname, join } from "./src/api/utils/index.js";
 import session from "express-session";
 
+/* Config */
 
-
-/*==================
-    Config
-==================*/
 // Creamos una instancia de aplicacion de express, app contendra ahora todos los metodos que necesitaremos para crear un servidor
 const app = express(); 
 const { port, session_key } = environments;
@@ -20,11 +17,8 @@ const PORT = port;
 app.set("view engine", "ejs"); // Configuramos EJS como motor de plantillas
 app.set("views", join(__dirname, "src/views")); // Le indicamos donde se encuentran las vistas ejs -> src/views
 
+/* Middlewares */
 
-
-/*==================
-    Middlewares
-==================*/
 // Middleware para servir archivos estaticos
 app.use(express.static(join(__dirname, "src/public"))); // Ahora decimos que los archivos estaticos estan en public
 
@@ -43,11 +37,7 @@ app.use(session({
     saveUninitialized: true // No guarda sesiones vacias
 }));
 
-
-
-/*==================
-    Vistas
-==================*/
+/* Vistas */
 
 app.get("/", (req, res) => {
     res.send("Hola mundo desde Express.js");
@@ -57,6 +47,8 @@ app.get("/", (req, res) => {
 app.use("/api/products", productRoutes);
 
 app.use("/api/users", userRoutes);
+
+app.use("/api/sales", salesRoutes);
 
 // Redirijo todas las peticiones a /dashboard a viewRoutes.js (view.routes.js)
 app.use("/dashboard", viewRoutes);

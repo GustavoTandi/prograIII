@@ -217,6 +217,25 @@ body.claro {
     --links: #6D28D9;
     --border: #C9D1E6;
     --button-base: #E3E8F4;
+
+    background-color: #F4F6FB;
+    color: #141B34;
+}
+
+body.claro h1,
+body.claro h2,
+body.claro h3,
+body.claro h4,
+body.claro p,
+body.claro strong,
+body.claro label,
+body.claro th,
+body.claro td {
+    color: #141B34;
+}
+
+body.claro nav a {
+    color: #141B34;
 }
 
 body.claro .card-producto,
@@ -225,6 +244,23 @@ body.claro .ticket {
     border-color: #C9D1E6;
 }
 
-body.claro nav a {
+body.claro .precio,
+body.claro .total {
+    color: #C2410C;
+}
+
+body.claro button {
+    background-color: #E3E8F4;
+    color: #141B34;
+}
+
+body.claro .btn-principal,
+body.claro .pestanas button.activo {
+    background-color: #8B5CF6;
+    color: #FFFFFF;
+}
+
+body.claro input {
+    background-color: #FFFFFF;
     color: #141B34;
 }
