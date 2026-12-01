@@ -3,9 +3,10 @@ const contenedorProductos = document.getElementById("contenedor-productos");
 const getProductForm = document.getElementById("getProductForm");
 
 function mostrarError(mensaje) {
-    contenedorProductos.innerHTML = `
-                <p class="mensaje error">${mensaje}</p>
-            `;
+    const aviso = document.createElement("p");
+    aviso.className = "mensaje error";
+    aviso.textContent = mensaje;
+    contenedorProductos.replaceChildren(aviso);
 }
 
 getProductForm.addEventListener("submit", async (event) => {
@@ -44,15 +45,33 @@ getProductForm.addEventListener("submit", async (event) => {
 
 function renderizarProducto(producto) {
     let htmlProducto = `
-                <ul class="listados-container">
-                    <li class="li-listados">
-                        <img src="${producto.imagen}" alt="${producto.nombre}" class="img-listados">
-                    </li>
-                    <li class="li-listados">
-                        Id: ${producto.id} / Nombre: ${producto.nombre} / <strong>Precio: $${producto.precio}</strong>
+                <ul class="listados-container tarjeta">
+                    <li><img alt="" class="img-listados" width="80" height="80"></li>
+                    <li class="resultado-producto__datos">
+                        <div class="producto__meta">
+                            <span data-id></span>
+                            <span class="estado" data-estado></span>
+                        </div>
+                        <h2 class="producto__nombre"></h2>
+                        <p class="producto__precio"></p>
                     </li>
                 </ul>
             `;
-            
+
     contenedorProductos.innerHTML = htmlProducto;
+
+    const imagen = contenedorProductos.querySelector(".img-listados");
+    imagen.parentElement.hidden = !producto.imagen;
+    if (producto.imagen) {
+        imagen.src = producto.imagen;
+    }
+
+    const activo = Boolean(Number(producto.activo));
+    const estado = contenedorProductos.querySelector("[data-estado]");
+    estado.textContent = activo ? "Activo" : "Inactivo";
+    estado.classList.add(activo ? "estado--activo" : "estado--inactivo");
+
+    contenedorProductos.querySelector("[data-id]").textContent = "ID " + producto.id;
+    contenedorProductos.querySelector(".producto__nombre").textContent = producto.nombre;
+    contenedorProductos.querySelector(".producto__precio").textContent = "$" + Number(producto.precio).toLocaleString("es-AR");
 }

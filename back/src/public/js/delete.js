@@ -4,9 +4,10 @@ const getProductForm = document.getElementById("getProductForm");
 
 
 function mostrarMensaje(tipo, mensaje) {
-    contenedorProductos.innerHTML = `
-                <p class="mensaje ${tipo}">${mensaje}</p>
-            `;
+    const aviso = document.createElement("p");
+    aviso.className = "mensaje " + tipo;
+    aviso.textContent = mensaje;
+    contenedorProductos.replaceChildren(aviso);
 }
 
 // Al hacer click en Consultar, hacemos un callback asincrono para pegarle a http://localhost:3000/api/products/x
@@ -46,20 +47,36 @@ getProductForm.addEventListener("submit", async (event) => {
 
 function renderizarProducto(producto) {
     let htmlProducto = `
-                <ul class="listados-container">
-                    <li class="li-listados">
-                        <img src="${producto.imagen}" alt="${producto.nombre}" class="img-listados">
+                <ul class="listados-container tarjeta">
+                    <li><img alt="" class="img-listados" width="80" height="80"></li>
+                    <li class="resultado-producto__datos">
+                        <div class="producto__meta">
+                            <span data-id></span>
+                            <span class="estado" data-estado></span>
+                        </div>
+                        <h2 class="producto__nombre"></h2>
+                        <p class="producto__precio"></p>
                     </li>
-                    <li class="li-listados">
-                        Id: ${producto.id} / Nombre: ${producto.nombre} / <strong>Precio: $${producto.precio}</strong>
-                    </li>
-                    <li class="li-listados">
-                        <button id="btn-eliminar">Eliminar</button>
-                    </li>
+                    <li><button type="button" class="btn btn--peligro" id="btn-eliminar">Eliminar</button></li>
                 </ul>
             `;
 
     contenedorProductos.innerHTML = htmlProducto;
+
+    const imagen = contenedorProductos.querySelector(".img-listados");
+    imagen.parentElement.hidden = !producto.imagen;
+    if (producto.imagen) {
+        imagen.src = producto.imagen;
+    }
+
+    const activo = Boolean(Number(producto.activo));
+    const estado = contenedorProductos.querySelector("[data-estado]");
+    estado.textContent = activo ? "Activo" : "Inactivo";
+    estado.classList.add(activo ? "estado--activo" : "estado--inactivo");
+
+    contenedorProductos.querySelector("[data-id]").textContent = "ID " + producto.id;
+    contenedorProductos.querySelector(".producto__nombre").textContent = producto.nombre;
+    contenedorProductos.querySelector(".producto__precio").textContent = "$" + Number(producto.precio).toLocaleString("es-AR");
 
     // Seleccionamos el boton eliminar y le asignamos el evento click que haga que podamos hacer la peticion HTTP DELETE con fetch
     const btnEliminar = document.getElementById("btn-eliminar");
@@ -95,6 +112,7 @@ async function eliminarProducto(id) {
 
 
     } catch (error) {
-        console.error("Erro al eliminar un producto: ", error);
+        console.error("Error al eliminar un producto: ", error);
+        mostrarMensaje("error", "Error de conexion con el servidor");
     }
 }

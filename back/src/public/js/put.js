@@ -15,8 +15,8 @@ function validarFormulario(data) {
         errores.push("El nombre debe tener al menos 2 caracteres");
     }
 
-    if (data.price < 0) {
-        errores.push("El precio debe ser un numero entero mayor a 0");
+    if (data.price <= 0) {
+        errores.push("El precio debe ser un numero mayor a 0");
     }
 
     return errores;
@@ -25,20 +25,22 @@ function validarFormulario(data) {
 
 
 function mostrarMensaje(tipo, mensaje) {
-    contenedorProductos.innerHTML = `
-                <p class="mensaje ${tipo}">${mensaje}</p>
-            `;
+    const aviso = document.createElement("p");
+    aviso.className = "mensaje " + tipo;
+    aviso.textContent = mensaje;
+    contenedorProductos.replaceChildren(aviso);
 }
 
 
 
 function mostrarListaErrores(array) {
-    let htmlErrores = "";
+    contenedorProductos.replaceChildren();
     array.forEach(error => {
-        htmlErrores += `<p class="mensaje error">${error}</p>`
+        const aviso = document.createElement("p");
+        aviso.className = "mensaje error";
+        aviso.textContent = error;
+        contenedorProductos.appendChild(aviso);
     });
-
-    contenedorProductos.innerHTML = htmlErrores;
 }
 
 
@@ -46,7 +48,7 @@ function mostrarListaErrores(array) {
 getProductForm.addEventListener("submit", async (event) => {
     event.preventDefault(); // Evitamos el envio por defecto del formulario
 
-    // console.log(event.target);
+    contenedorForm.replaceChildren();
 
     // Extraemos el valor del campo con id idProd
     const idProd = event.target.idProd.value.trim();
@@ -83,20 +85,36 @@ getProductForm.addEventListener("submit", async (event) => {
 
 function renderizarProducto(producto) {
     let htmlProducto = `
-                <ul class="listados-container">
-                    <li class="li-listados">
-                        <img src="${producto.imagen}" alt="${producto.nombre}" class="img-listados">
+                <ul class="listados-container tarjeta">
+                    <li><img alt="" class="img-listados" width="80" height="80"></li>
+                    <li class="resultado-producto__datos">
+                        <div class="producto__meta">
+                            <span data-id></span>
+                            <span class="estado" data-estado></span>
+                        </div>
+                        <h2 class="producto__nombre"></h2>
+                        <p class="producto__precio"></p>
                     </li>
-                    <li class="li-listados">
-                        Id: ${producto.id} / Nombre: ${producto.nombre} / <strong>Precio: $${producto.precio}</strong>
-                        </li>
-                        <li class="li-listados">
-                            <button id="btn-modificar">Modificar</button>
-                            </li>
-                            </ul>
-                            `;
+                    <li><button type="button" class="btn btn--secundario" id="btn-modificar">Modificar</button></li>
+                </ul>
+            `;
 
     contenedorProductos.innerHTML = htmlProducto;
+
+    const imagen = contenedorProductos.querySelector(".img-listados");
+    imagen.parentElement.hidden = !producto.imagen;
+    if (producto.imagen) {
+        imagen.src = producto.imagen;
+    }
+
+    const activo = Boolean(Number(producto.activo));
+    const estado = contenedorProductos.querySelector("[data-estado]");
+    estado.textContent = activo ? "Activo" : "Inactivo";
+    estado.classList.add(activo ? "estado--activo" : "estado--inactivo");
+
+    contenedorProductos.querySelector("[data-id]").textContent = "ID " + producto.id;
+    contenedorProductos.querySelector(".producto__nombre").textContent = producto.nombre;
+    contenedorProductos.querySelector(".producto__precio").textContent = "$" + Number(producto.precio).toLocaleString("es-AR");
 
     const btnModificar = document.getElementById("btn-modificar");
     btnModificar.addEventListener("click", () => {
@@ -115,43 +133,18 @@ function renderizarProducto(producto) {
 function renderizarFormularioPut(producto) {
     console.table(producto);
 
-    let htmlForm = `
-            <!-- Formulario PUT product -->
-            <h3>Modificar producto</h3>
-            
-            <form id="modifyProductForm">
-                
-                <input type="hidden" name="id" id="idProd" value="${producto.id}">
-                
-                <label for="categoryProd">Categoria</label>
-                <select name="category" id="categoryProd" required>
-                    <option value="consola">Consola</option>
-                    <option value="videojuego">Videojuego</option>
-                </select>
-                    
-                <label for="imageProd">Imagen</label>
-                <input type="text" name="image" id="imageProd" value="${producto.imagen}" required>
-
-                <label for="nameProd">Nombre</label>
-                <input type="text" name="name" id="nameProd" value="${producto.nombre}" required>
-
-                <label for="priceProd">Precio</label>
-                <input type="number" name="price" id="priceProd" min="1" value="${producto.precio}" required>
-
-                <label for="activeProd">Estado</label>
-                <select name="active" id="activeProd" required>
-                    <option value="1">Activo</option>
-                    <option value="0">Inactivo</option>
-                </select>
-
-                <input type="submit" value="Modificar producto">
-
-            </form>
-            `;
-
-    contenedorForm.innerHTML = htmlForm;
+    const plantilla = document.getElementById("formulario-edicion");
+    contenedorForm.replaceChildren(plantilla.content.cloneNode(true));
 
     const modifyProductForm = document.getElementById("modifyProductForm");
+    const campos = modifyProductForm.elements;
+    campos.id.value = producto.id;
+    campos.category.value = producto.categoria;
+    campos.image.value = producto.imagen ?? "";
+    campos.name.value = producto.nombre;
+    campos.price.value = producto.precio;
+    campos.active.value = Number(producto.activo) ? "1" : "0";
+    campos.category.focus();
 
     modifyProductForm.addEventListener("submit", async event => {
 
@@ -190,8 +183,10 @@ function renderizarFormularioPut(producto) {
 
             // Procesamos respuestas 400 o 500
             if (!response.ok) {
-                contenedorForm.innerHTML = "";
                 console.error(data.message);
+                if (data.listaErrores) {
+                    return mostrarListaErrores(data.listaErrores);
+                }
                 return mostrarMensaje("error", data.message);
             }
 
@@ -203,6 +198,7 @@ function renderizarFormularioPut(producto) {
 
         } catch (error) {
             console.error("Ocurrio un error al modificar un producto: ", error);
+            mostrarMensaje("error", "Error de conexion con el servidor");
         }
     })
 }

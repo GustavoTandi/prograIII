@@ -1,6 +1,5 @@
 const urlBase = "http://localhost:3000";
 const contenedorProductos = document.getElementById("contenedor-productos");
-const getProductForm = document.getElementById("getProductForm");
 const createProductForm = document.getElementById("createProductForm");
 
 // Optimizacion: Validacion previa de los datos en el cliente
@@ -16,25 +15,27 @@ function validarFormulario(data) {
     }
 
     if (data.price <= 0) {
-        errores.push("El precio debe ser un numero entero mayor a 0");
+        errores.push("El precio debe ser un numero mayor a 0");
     }
 
     return errores;
 }
 
 function mostrarMensaje(tipo, mensaje) {
-    contenedorProductos.innerHTML = `
-        <p class="mensaje ${tipo}">${mensaje}</p>
-    `;
+    const aviso = document.createElement("p");
+    aviso.className = "mensaje " + tipo;
+    aviso.textContent = mensaje;
+    contenedorProductos.replaceChildren(aviso);
 }
 
 function mostrarListaErrores(array) {
-    let htmlErrores = "";
+    contenedorProductos.replaceChildren();
     array.forEach(error => {
-        htmlErrores += `<p class="mensaje error">${error}</p>`
+        const aviso = document.createElement("p");
+        aviso.className = "mensaje error";
+        aviso.textContent = error;
+        contenedorProductos.appendChild(aviso);
     });
-
-    contenedorProductos.innerHTML = htmlErrores;
 }
 
 createProductForm.addEventListener("submit", async event => {

@@ -1,38 +1,38 @@
 <%- include("partials/head.ejs") %>
-<%- include("partials/header.ejs") %>
+<%- include("partials/header.ejs", { pagina: "crear" }) %>
 
-
-
-    <main>
-        <!-- Formulario POST product -->
-        <section class="createProduct-container">
-
-            <h3><%= about %></h3>
-
-            <form id="createProductForm">
-
-                <label for="categoryProd">Categoria</label>
-                <select name="category" id="categoryProd" required>
-                    <option value="food">Comida</option>
-                    <option value="drink">Bebida</option>
-                </select>
-
-                <label for="imageProd">Imagen</label>
-                <input type="text" name="image" id="imageProd" required>
-
-                <label for="nameProd">Nombre</label>
-                <input type="text" name="name" id="nameProd" required>
-
-                <label for="priceProd">Precio</label>
-                <input type="number" name="price" id="priceProd" min="1" required>
-
-                <input type="submit" value="Crear producto">
-
+    <main class="contenido">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Crear producto</h1>
+                <p>Cargá una consola o un videojuego en el catálogo.</p>
+            </div>
+        </div>
+        <div class="panel-formulario">
+            <form class="tarjeta" id="createProductForm">
+                <div class="campo">
+                    <label for="categoryProd">Categoría</label>
+                    <select name="category" id="categoryProd" required>
+                        <option value="consola">Consola</option>
+                        <option value="videojuego">Videojuego</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="imageProd">Ruta o URL de la imagen</label>
+                    <input type="text" name="image" id="imageProd" required>
+                </div>
+                <div class="campo">
+                    <label for="nameProd">Nombre</label>
+                    <input type="text" name="name" id="nameProd" required>
+                </div>
+                <div class="campo">
+                    <label for="priceProd">Precio</label>
+                    <input type="number" name="price" id="priceProd" min="0.01" step="0.01" required>
+                </div>
+                <button type="submit" class="btn btn--primario">Crear producto</button>
             </form>
-
-        </section>
-
-        <section id="contenedor-productos"></section>
+            <div class="panel-resultados" id="contenedor-productos" aria-live="polite"></div>
+        </div>
     </main>
 
     <script src="/js/post.js"></script>
