@@ -1,10 +1,16 @@
 // Tema claro / oscuro. Se guarda en localStorage para mantenerlo al recargar
-document.documentElement.dataset.tema = localStorage.getItem("tema") === "oscuro" ? "oscuro" : "claro";
+if (localStorage.getItem("tema") === "claro") {
+    document.body.classList.add("claro");
+}
 
 function cambiarTema() {
-    const tema = document.documentElement.dataset.tema === "claro" ? "oscuro" : "claro";
-    document.documentElement.dataset.tema = tema;
-    localStorage.setItem("tema", tema);
+    document.body.classList.toggle("claro");
+
+    if (document.body.classList.contains("claro")) {
+        localStorage.setItem("tema", "claro");
+    } else {
+        localStorage.setItem("tema", "oscuro");
+    }
 }
 
 // Si el cliente no ingreso su nombre, vuelve a la bienvenida
@@ -21,10 +27,6 @@ function obtenerCarrito() {
 
 function guardarCarrito(carrito) {
     sessionStorage.setItem("carrito", JSON.stringify(carrito));
-}
-
-function contarUnidades(carrito) {
-    return carrito.reduce((total, item) => total + item.cantidad, 0);
 }
 
 function calcularTotal(carrito) {

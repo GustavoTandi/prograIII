@@ -18,9 +18,10 @@ function mostrarTicket() {
     ticket.items.forEach((item) => {
         html += `
             <tr>
-                <td>${item.nombre}<small>${formatearPrecio(item.precio)} c/u</small></td>
-                <td class="num">${item.cantidad}</td>
-                <td class="num">${formatearPrecio(item.precio * item.cantidad)}</td>
+                <td>${item.nombre}</td>
+                <td>${item.cantidad}</td>
+                <td>${formatearPrecio(item.precio)}</td>
+                <td>${formatearPrecio(item.precio * item.cantidad)}</td>
             </tr>
         `;
     });

@@ -3,77 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ticket de compra · Gaming Zone</title>
+    <title>Ticket</title>
 
-    <link rel="icon" href="img/favicon.png" type="image/png">
-    <script src="js/common.js"></script>
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kognise/water.css@latest/dist/dark.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header class="encabezado">
-        <div class="encabezado__interior">
-            <div class="marca">
-                <img src="img/icon-192.png" alt="" width="42" height="42">
-                <div>
-                    <span class="marca__nombre">Gaming Zone</span>
-                    <span class="marca__lema">Consolas y videojuegos</span>
-                </div>
-            </div>
+    <header>
+        <img class="logo-header" src="img/logo.jpg" alt="logo">
 
-            <nav class="nav" aria-label="Navegación principal">
-                <a class="nav__enlace nav__enlace--secundario" href="http://localhost:3000/login">Administración</a>
-                <button type="button" class="nav__enlace nav__tema" onclick="cambiarTema()">Tema</button>
-            </nav>
-        </div>
+        <a href="http://localhost:3000/login">Administración</a>
+        <button onclick="cambiarTema()">Tema</button>
     </header>
 
-    <main class="contenido">
-        <p class="aviso aviso--exito ticket-aviso" role="status">¡Compra realizada con éxito!</p>
+    <main>
+        <p class="mensaje exito">Compra realizada con exito</p>
 
-        <article class="ticket">
-            <div class="ticket__cabecera">
-                <img src="img/icon-192.png" alt="" width="56" height="56">
-                <h1>Ticket de compra</h1>
-                <p>Gaming Zone</p>
-            </div>
+        <section class="ticket">
+            <h2>Gaming Zone</h2>
 
-            <dl class="ticket__datos">
-                <dt>Ticket N°</dt><dd id="ticket-numero"></dd>
-                <dt>Fecha</dt><dd id="ticket-fecha"></dd>
-                <dt>Cliente</dt><dd id="ticket-cliente"></dd>
-            </dl>
+            <p>Ticket N°: <strong id="ticket-numero"></strong></p>
+            <p>Fecha: <strong id="ticket-fecha"></strong></p>
+            <p>Cliente: <strong id="ticket-cliente"></strong></p>
 
-            <table class="ticket__tabla">
+            <table>
                 <thead>
                     <tr>
-                        <th scope="col">Producto</th>
-                        <th scope="col" class="num">Cant.</th>
-                        <th scope="col" class="num">Subtotal</th>
+                        <th>Producto</th>
+                        <th>Cant.</th>
+                        <th>Precio</th>
+                        <th>Subtotal</th>
                     </tr>
                 </thead>
                 <tbody id="ticket-items"></tbody>
             </table>
 
-            <div class="ticket__total"><span>Total</span><strong id="ticket-total"></strong></div>
-            <p class="ticket__gracias">¡Gracias por tu compra! Retirá tus productos en el mostrador con este ticket.</p>
-        </article>
+            <p class="total">Total: <strong id="ticket-total"></strong></p>
 
-        <div class="ticket-acciones">
-            <button type="button" class="btn btn--secundario btn--grande" onclick="descargarPdf()">Descargar PDF</button>
-            <button type="button" class="btn btn--primario btn--grande" onclick="salir()">Salir</button>
+            <p>Gracias por tu compra. Retira tus productos en el mostrador con este ticket.</p>
+        </section>
+
+        <div class="acciones-ticket">
+            <button onclick="descargarPdf()">Descargar PDF</button>
+            <button class="btn-principal" onclick="salir()">Salir</button>
         </div>
     </main>
 
-    <footer class="pie">
-        <div class="pie__interior">
-            <span><strong>Gaming Zone</strong> · Consolas y videojuegos</span>
-            <span>Alumnos: <strong>Gustavo Tandi y Daniel Martinez</strong> · Programación III · UTN Avellaneda</span>
-        </div>
-    </footer>
-
     <!-- jsPDF: genera el PDF del ticket en el navegador -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/common.js"></script>
     <script src="js/ticket.js"></script>
 </body>
 </html>

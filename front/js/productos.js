@@ -3,20 +3,21 @@ verificarNombre();
 const grilla = document.getElementById("grilla");
 const mensaje = document.getElementById("mensaje");
 const contador = document.getElementById("contador");
-const barraCarrito = document.getElementById("barra-carrito");
-const barraResumen = document.getElementById("barra-resumen");
 
 let productos = [];
 let categoriaActual = "consola";
 
-document.getElementById("saludo").textContent = "Hola, " + sessionStorage.getItem("nombreCliente") + ". Elegí qué querés llevar.";
+document.getElementById("saludo").textContent = "Hola, " + sessionStorage.getItem("nombreCliente");
 
 function actualizarContador() {
     const carrito = obtenerCarrito();
-    const unidades = contarUnidades(carrito);
-    contador.textContent = unidades;
-    barraCarrito.hidden = unidades === 0;
-    barraResumen.textContent = unidades === 0 ? "" : `${unidades} ${unidades === 1 ? "producto" : "productos"} · ${formatearPrecio(calcularTotal(carrito))}`;
+    let total = 0;
+
+    carrito.forEach((item) => {
+        total += item.cantidad;
+    });
+
+    contador.textContent = total;
 }
 
 // Trae los productos activos desde la API
@@ -36,8 +37,7 @@ async function obtenerProductos() {
 
     } catch (error) {
         console.error("Error al obtener productos: ", error);
-        mensaje.className = "aviso aviso--error";
-        mensaje.textContent = "No se pudieron cargar los productos. Verificá que el servidor esté encendido.";
+        mensaje.textContent = "No se pudieron cargar los productos. Verifica que el servidor este encendido.";
     }
 }
 
@@ -54,35 +54,32 @@ function mostrarProductos() {
         const enCarrito = item ? item.cantidad : 0;
 
         html += `
-            <article class="producto${enCarrito > 0 ? " producto--en-carrito" : ""}">
-                <div class="producto__imagen">
-                    <img src="${producto.imagen}" alt="${producto.nombre}" loading="lazy">
+            <article class="card-producto">
+                <img class="card-img" src="${producto.imagen}" alt="${producto.nombre}">
+                <h4>${producto.nombre}</h4>
+                <p class="precio">${formatearPrecio(producto.precio)}</p>
+
+                <div class="selector-cantidad">
+                    <button onclick="restarCantidad(${producto.id})">-</button>
+                    <span id="cantidad-${producto.id}">1</span>
+                    <button onclick="sumarCantidad(${producto.id})">+</button>
                 </div>
-                <div class="producto__cuerpo">
-                    <h2 class="producto__nombre">${producto.nombre}</h2>
-                    <p class="producto__precio">${formatearPrecio(producto.precio)}</p>
-                    <div class="controles">
-                        <div class="cantidad" role="group" aria-label="Cantidad para agregar">
-                            <button type="button" onclick="restarCantidad(${producto.id})" aria-label="Restar una unidad">−</button>
-                            <span id="cantidad-${producto.id}">1</span>
-                            <button type="button" onclick="sumarCantidad(${producto.id})" aria-label="Sumar una unidad">+</button>
-                        </div>
-                        <button type="button" class="btn btn--primario" onclick="agregarAlCarrito(${producto.id})">Agregar</button>
-                    </div>
-                    ${enCarrito > 0 ? `
-                        <div class="controles producto__carrito">
-                            <p>En el carrito: ${enCarrito}</p>
-                            <button type="button" class="btn btn--peligro btn--chico" onclick="quitarDelCarrito(${producto.id})">Quitar</button>
-                        </div>` : ""}
-                </div>
+
+                <button class="btn-principal" onclick="agregarAlCarrito(${producto.id})">Agregar</button>
+
+                <p>En el carrito: ${enCarrito}</p>
+                ${enCarrito > 0 ? `<button onclick="quitarDelCarrito(${producto.id})">Quitar</button>` : ""}
             </article>
         `;
     });
 
     grilla.innerHTML = html;
 
-    mensaje.className = filtrados.length === 0 ? "vacio" : "";
-    mensaje.textContent = filtrados.length === 0 ? "No hay productos disponibles en esta categoría." : "";
+    if (filtrados.length === 0) {
+        mensaje.textContent = "No hay productos disponibles en esta categoria.";
+    } else {
+        mensaje.textContent = "";
+    }
 }
 
 // Cantidad a agregar (entre 1 y 99)
@@ -141,11 +138,9 @@ function quitarDelCarrito(id) {
 function cambiarCategoria(categoria) {
     categoriaActual = categoria;
 
-    document.querySelectorAll(".pestania").forEach((pestania) => {
-        const activa = pestania.id === "tab-" + categoria;
-        pestania.classList.toggle("pestania--activa", activa);
-        pestania.setAttribute("aria-pressed", String(activa));
-    });
+    document.getElementById("tab-consola").classList.remove("activo");
+    document.getElementById("tab-videojuego").classList.remove("activo");
+    document.getElementById("tab-" + categoria).classList.add("activo");
 
     mostrarProductos();
 }

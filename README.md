@@ -14,7 +14,7 @@ Autoservicio web de consolas y videojuegos. Trabajo Práctico Integrador de **Pr
 
 | Parte | Tecnologías |
 | --- | --- |
-| Frontend | HTML, CSS, JavaScript, Fetch API, `sessionStorage`, `localStorage` y jsPDF |
+| Frontend | HTML, CSS, JavaScript, Fetch API, `sessionStorage`, `localStorage`, Water.css y jsPDF |
 | Backend | Node.js, Express 5, EJS, `mysql2`, `express-session`, `bcryptjs`, `dotenv` y `cors` |
 | Base de datos | MySQL o MariaDB. Se puede usar XAMPP con phpMyAdmin para la instalación local. |
 
