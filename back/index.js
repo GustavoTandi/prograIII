@@ -23,7 +23,6 @@ app.set("views", join(__dirname, "src/views")); // Le indicamos donde se encuent
 app.use(express.static(join(__dirname, "src/public"))); // Ahora decimos que los archivos estaticos estan en public
 
 app.use("/front/img", express.static(join(__dirname, "../front/img")));
-app.use("/front/css", express.static(join(__dirname, "../front/css")));
 
 app.use(cors()); // Middleware CORS basico para permitir todas las solicitudes
 

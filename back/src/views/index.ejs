@@ -1,40 +1,31 @@
 <%- include("partials/head.ejs") %>
-<%- include("partials/header.ejs", { pagina: "principal" }) %>
+<%- include("partials/header.ejs") %>
 
-    <main class="contenido">
-        <div class="titulo-pagina">
-            <div>
-                <h1>Productos</h1>
-                <p>Consultá el inventario y el estado de cada producto.</p>
-            </div>
-            <a class="btn btn--primario" href="/dashboard/crear">Crear producto</a>
-        </div>
 
-        <% if (listaProductos.length === 0) { %>
-            <p class="tarjeta vacio">Todavía no hay productos cargados.</p>
-        <% } else { %>
-            <section class="productos" id="contenedor-productos" aria-label="Inventario">
-                <% listaProductos.forEach(producto => { %>
-                    <article class="producto">
-                        <div class="producto__imagen">
-                            <% if (producto.imagen) { %>
-                                <img src="<%= producto.imagen %>" alt="" loading="lazy">
-                            <% } %>
-                        </div>
-                        <div class="producto__cuerpo">
-                            <div class="producto__meta">
-                                <span>ID <%= producto.id %></span>
-                                <span class="estado estado--<%= Number(producto.activo) ? 'activo' : 'inactivo' %>">
-                                    <%= Number(producto.activo) ? 'Activo' : 'Inactivo' %>
-                                </span>
-                            </div>
-                            <h2 class="producto__nombre"><%= producto.nombre %></h2>
-                            <p class="producto__precio">$<%= Number(producto.precio).toLocaleString("es-AR") %></p>
-                        </div>
-                    </article>
-                <% }); %>
-            </section>
-        <% } %>
+    <main>
+        <section id="contenedor-productos">
+
+            <!-- Esto es JavaScript embebido (incrustado)
+            Dentro de la etiqueta HTML hacemos un forEach -->
+            <% listaProductos.forEach(producto => { %>
+
+                <div class="card-producto">
+                
+                    <img class="card-img" src="<%= producto.imagen %>" alt="<%= producto.nombre %>">                
+                    
+                    <h4><%= producto.nombre %></h4>
+                
+                    <p>Id: <%= producto.id %></p>
+                
+                    <p>$ <%= producto.precio %></p>
+                
+                    <p>Estado: <%= producto.activo ? "Activo" : "Inactivo" %></p>
+
+                </div>
+
+            <% }) %>
+            
+        </section>
     </main>
 
 <%- include("partials/footer.ejs") %>

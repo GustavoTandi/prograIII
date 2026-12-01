@@ -1,38 +1,45 @@
-    <header class="encabezado encabezado-panel">
-        <div class="encabezado__interior">
-            <div class="marca">
-                <img src="/front/img/icon-192.png" alt="" width="42" height="42">
-                <div>
-                    <span class="marca__nombre">Gaming Zone</span>
-                    <span class="marca__lema">Administración</span>
-                </div>
-            </div>
-
-            <nav class="nav" aria-label="Acceso y apariencia">
-                <a class="nav__enlace nav__enlace--secundario" href="http://127.0.0.1:5500/front/index.html">Volver a la tienda</a>
-                <button type="button" class="nav__enlace nav__tema" onclick="cambiarTema()">Tema</button>
-                <% if (pagina !== "login") { %>
-                    <form action="/logout" method="POST">
-                        <button type="submit" class="nav__enlace" id="btn-logout">Cerrar sesión</button>
-                    </form>
-                <% } %>
-            </nav>
+<body>
+    
+    <header>
+        <div class="logo-container">
+            <img class="logo-header" src="/img/logo.jpg" alt="logo">
         </div>
 
-        <% if (pagina !== "login") { %>
-            <nav class="nav panel-nav" aria-label="Administración">
-                <% const enlaces = [
-                    ["principal", "Productos"],
-                    ["consultar", "Consultar"],
-                    ["crear", "Crear producto"],
-                    ["modificar", "Modificar"],
-                    ["eliminar", "Eliminar"],
-                    ["crearUser", "Crear usuario"]
-                ]; %>
-                <% enlaces.forEach(([ruta, nombre]) => { %>
-                    <a class="nav__enlace<%= ruta === pagina ? ' nav__enlace--activo' : '' %>"
-                        href="/dashboard/<%= ruta %>" <% if (ruta === pagina) { %>aria-current="page"<% } %>><%= nombre %></a>
-                <% }); %>
-            </nav>
-        <% } %>
+        <nav>
+            <ul>
+                <li class="li-header">
+                    <a href="/dashboard/principal">Principal</a>
+                </li>
+
+                <li class="li-header">
+                    <a href="/dashboard/consultar">Consultar</a>
+                </li>
+
+                <li class="li-header">
+                    <a href="/dashboard/crear">Crear Prod</a>
+                </li>
+
+                <li class="li-header">
+                    <a href="/dashboard/crearUser">Crear User</a>
+                </li>
+
+                <li class="li-header">
+                    <a href="/dashboard/modificar">Modificar</a>
+                </li>
+
+                <li class="li-header">
+                    <a href="/dashboard/eliminar">Eliminar</a>
+                </li>
+                
+                <li class="li-header">
+                    <a href="http://127.0.0.1:5500/front/index.html">Volver a la tienda</a>
+                </li>
+
+                <li class="li-header" id="logout-container">
+                    <form action="/logout" method="POST">
+                        <input type="submit" value="Logout" id="btn-logout">
+                    </form>
+                </li>
+            </ul>
+        </nav>
     </header>
