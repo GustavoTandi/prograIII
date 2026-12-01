@@ -51,7 +51,7 @@ function renderizarProducto(producto) {
                         <img src="${producto.imagen}" alt="${producto.nombre}" class="img-listados">
                     </li>
                     <li class="li-listados">
-                        Id: ${producto.id} / Nombre: ${producto.nombre} / <strong>Precio: $${producto.precio}</strong>
+                        Id: ${producto.id} / Nombre: ${producto.nombre} / <strong>Precio: $${Number(producto.precio).toLocaleString("es-AR")}</strong>
                     </li>
                     <li class="li-listados">
                         <button id="btn-eliminar">Eliminar</button>

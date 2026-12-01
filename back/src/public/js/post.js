@@ -88,6 +88,7 @@ createProductForm.addEventListener("submit", async event => {
 
         let mensaje = `${data.message} con id ${data.productId}`;
         console.log(mensaje);
+        event.target.reset();
         mostrarMensaje("exito", mensaje);
 
     } catch (error) {

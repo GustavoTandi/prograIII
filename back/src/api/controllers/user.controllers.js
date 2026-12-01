@@ -8,7 +8,8 @@ export const createNewUser = async (req, res) => {
 
         const { name, email, password } = req.body;
 
-        const passwordHash = await bcrypt.hash(password, 10);
+        const saltRounds = 10;
+        const passwordHash = await bcrypt.hash(password, saltRounds);
 
         const [result] = await insertNewUser(name, email, passwordHash);
 

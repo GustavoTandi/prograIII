@@ -17,6 +17,14 @@
     --border: var(--azul-claro);
 }
 
+.logo-login {
+    display: block;
+    width: 110px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--violeta);
+}
+
 header {
     display: flex;
     flex-direction: column;
@@ -44,6 +52,7 @@ nav ul {
 main {
     max-width: 700px;
     margin: 0 auto;
+    flex: 1;
 }
 
 form {
@@ -72,6 +81,12 @@ form {
     display: flex;
     align-items: center;
     gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+.li-listados {
+    list-style: none;
 }
 
 .img-listados {
@@ -107,4 +122,34 @@ form {
     width: 80px;
     height: 80px;
     object-fit: contain;
+}
+
+main #contenedor-productos:empty {
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+#btn-logout {
+    position: relative;
+    top: -4px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid var(--azul-claro);
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }

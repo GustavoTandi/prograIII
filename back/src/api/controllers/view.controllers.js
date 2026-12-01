@@ -1,6 +1,4 @@
-/*============================
-    Controladores vistas
-============================*/
+/* Controladores vistas */
 
 import ProductModels from "../models/product.models.js";
 

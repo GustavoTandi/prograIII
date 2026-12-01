@@ -49,7 +49,7 @@ nav ul {
 nav a {
     color: var(--texto);
     text-decoration: none;
-    transition: color 0.2s, text-shadow 0.2s;
+    transition: color 0.2s;
 }
 
 nav a:hover {
@@ -61,7 +61,7 @@ nav a:hover {
 button, input[type="submit"] {
     border: 1px solid var(--violeta);
     cursor: pointer;
-    transition: box-shadow 0.2s, transform 0.1s;
+    transition: transform 0.1s;
 }
 
 button:active, input[type="submit"]:active {
@@ -94,7 +94,6 @@ button:active, input[type="submit"]:active {
     padding: 12px;
     border-radius: 8px;
     background-color: var(--azul);
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
 .card-producto h4, .card-producto p {
@@ -106,7 +105,7 @@ button:active, input[type="submit"]:active {
     text-align: center;
 }
 
-.card-img, .img-listados {
+.card-img {
     width: 80px;
     height: 80px;
     object-fit: contain;
@@ -115,13 +114,6 @@ button:active, input[type="submit"]:active {
 .precio {
     color: var(--naranja);
     font-weight: bold;
-}
-
-.listados-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
 }
 
 /* Bienvenida */
@@ -221,6 +213,31 @@ button:active, input[type="submit"]:active {
     justify-content: center;
     gap: 12px;
     margin-bottom: 30px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid var(--azul-claro);
+    color: #93A0BD;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
 }
 
 /* Tema claro */

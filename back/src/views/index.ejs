@@ -17,7 +17,7 @@
                 
                     <p>Id: <%= producto.id %></p>
                 
-                    <p>$ <%= producto.precio %></p>
+                    <p>$ <%= Number(producto.precio).toLocaleString("es-AR") %></p>
                 
                     <p>Estado: <%= producto.activo ? "Activo" : "Inactivo" %></p>
 
